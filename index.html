@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Mazonty — Flowers &amp; Songs for You</title>
+  <meta name="description" content="A blooming digital flower bouquet, mixtape cassette of songs, heartfelt letter, and keepsake scratch-off photo card." />
+  <meta property="og:title" content="For Mazonty — Flowers &amp; Songs for You" />
+  <meta property="og:description" content="Tap to open your blooming flower bouquet, songs, and love letter." />
+  <meta name="theme-color" content="#88b9de" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='20' r='11' fill='%23f4a7b9'/%3E%3Ccircle cx='44' cy='29' r='11' fill='%23f7b9c8'/%3E%3Ccircle cx='39' cy='43' r='11' fill='%23f4a7b9'/%3E%3Ccircle cx='25' cy='43' r='11' fill='%23f7b9c8'/%3E%3Ccircle cx='20' cy='29' r='11' fill='%23f4a7b9'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f7d87c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hidden ambient background YouTube player container (must remain in DOM for IFrame API) -->
+  <div id="yt-player-host" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Soft outer desktop backdrop canvas for ambient floating petals -->
+  <canvas id="ambient-petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main mobile-proportioned gift frame on desktop, full viewport on mobile -->
+  <main id="app-shell" class="app-shell" role="application" aria-label="Digital flower and song gift">
+
+    <!-- Persistent Floating "OUR SONG" Vinyl Pill -->
+    <div id="our-song-pill" class="our-song-pill is-hidden" role="region" aria-label="Our Song audio player">
+      <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+        <span class="vinyl-groove"></span>
+        <span class="vinyl-label">
+          <span class="vinyl-hole"></span>
+        </span>
+      </div>
+      <div class="pill-meta" id="pill-meta-trigger" title="Click to play/pause Our Song">
+        <span class="pill-eyebrow">OUR SONG</span>
+        <span class="pill-title" id="our-song-title">Surfaces - Come With Me</span>
+      </div>
+      <button type="button" id="our-song-toggle" class="pill-toggle-btn" aria-label="Play Our Song">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="currentColor"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.5" height="13" rx="1" fill="currentColor"/><rect x="13.5" y="5.5" width="3.5" height="13" rx="1" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <!-- ============================================================
+         STAGE 1: SEALED WATERCOLOR ENVELOPE SCREEN (FIRST)
+         ============================================================ -->
+    <section id="screen-envelope" class="screen screen-envelope is-active" aria-label="Sealed love letter envelope">
+      <div class="envelope-stage">
+        <h1 class="envelope-title" id="intro-title">my beloved</h1>
+        <button type="button" id="envelope-btn" class="envelope-btn" aria-label="Tap to open your letter and blooming flowers">
+          <span class="envelope-glow" aria-hidden="true"></span>
+          <img
+            src="assets/envelope.png?v=2"
+            alt="Vintage watercolor parchment envelope with pink bellflowers and a lilac wax seal"
+            class="envelope-img"
+            decoding="sync"
+          />
+          <span class="envelope-prompt">Tap to open</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STAGE 2: FULL-SCREEN BLOOMING FLOWERS ANIMATION (AFTER LETTER)
+         ============================================================ -->
+    <section id="screen-bloom" class="screen screen-bloom" aria-hidden="true">
+      <div class="bloom-garden-bg">
+        <img src="assets/bloom-garden.jpg" alt="" class="bloom-garden-img" />
+      </div>
+      <!-- Dynamically populated layered blooming peonies & floating petals -->
+      <div id="bloom-layer" class="bloom-layer"></div>
+      <div id="bloom-petal-shower" class="bloom-petal-shower"></div>
+    </section>
+
+    <!-- ============================================================
+         STAGE 4: MAIN GIFT EXPERIENCE (SONGS, LETTER, BOUQUET, PHOTOS)
+         ============================================================ -->
+    <section id="screen-gift" class="screen screen-gift" aria-label="Songs for you gift">
+      <div class="gift-scroll" id="gift-scroll">
+
+        <!-- Section A: Songs & Cassette Player -->
+        <header class="gift-header">
+          <p class="gift-eyebrow" id="gift-eyebrow">FOR MAZONTY · FROM AHMED</p>
+          <h2 class="gift-heading">Songs for you</h2>
+        </header>
+
+        <div class="cassette-section">
+          <div class="cassette-wrap" id="cassette-wrap">
+            <img
+              src="assets/cassette.png"
+              alt="Pastel pink vintage checkered cassette tape with floral stickers"
+              class="cassette-img"
+            />
+            <span class="cassette-label-text" id="cassette-label-text">Songs for you</span>
+
+            <!-- Dual spinning cassette reels positioned inside the cutout windows -->
+            <span class="cassette-reel cassette-reel-left" id="reel-left" aria-hidden="true">
+              <span class="reel-spokes"></span>
+            </span>
+            <span class="cassette-reel cassette-reel-right" id="reel-right" aria-hidden="true">
+              <span class="reel-spokes"></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Tracklist -->
+        <div class="tracklist-wrap">
+          <ul id="tracklist" class="tracklist" aria-label="Song playlist"></ul>
+
+          <div class="playback-bar-wrap is-hidden" id="playback-bar-wrap">
+            <div class="playback-bar" id="playback-bar" role="slider" aria-label="Song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="playback-bar-fill" id="playback-bar-fill"></div>
+            </div>
+            <div class="playback-times">
+              <span id="time-current">0:00</span>
+              <a id="active-yt-link" class="active-yt-link" href="#" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+              <span id="time-duration">0:00</span>
+            </div>
+          </div>
+
+          <div class="playback-status-row">
+            <p id="playback-status" class="playback-status">Ready to play</p>
+            <button type="button" id="quick-add-song-btn" class="quick-add-song-btn edit-only" aria-label="Add a YouTube song">
+              + Add song
+            </button>
+          </div>
+        </div>
+
+        <!-- Yellow Sticky Liner Note -->
+        <div class="liner-note-wrap">
+          <div class="liner-note-tape" aria-hidden="true"></div>
+          <article class="liner-note-card" aria-label="Liner note message">
+            <div class="liner-note-scroll" id="liner-note-scroll">
+              <span class="liner-note-eyebrow">LINER NOTE</span>
+              <div id="liner-note-body" class="liner-note-body"></div>
+              <p class="liner-note-sign" id="liner-note-sign">— Ahmed</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Subtle Gift Footer Actions -->
+        <footer class="gift-footer">
+          <button type="button" id="replay-intro-btn" class="footer-pill-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3M4.5 12V7.5M4.5 12H9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Replay intro
+          </button>
+          <button type="button" id="customize-btn" class="footer-pill-btn edit-only">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            Songs &amp; Edit
+          </button>
+          <button type="button" id="share-gift-btn" class="footer-pill-btn edit-only">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5M14 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Share link
+          </button>
+        </footer>
+
+      </div>
+
+      <!-- Floating Bottom-Left Heart Button (reveals Letter, Bouquet & Photos) -->
+      <button type="button" id="fab-heart" class="fab-heart" aria-label="Open your letter, bouquet, and photo" title="Open your letter, bouquet &amp; photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20.4s-7.2-4.6-9.1-8.8C1.4 8.2 3.6 4.8 7.2 4.8c2 0 3.7 1.1 4.8 2.8 1.1-1.7 2.8-2.8 4.8-2.8 3.6 0 5.8 3.4 4.3 6.8-1.9 4.2-9.1 8.8-9.1 8.8z" fill="currentColor"/>
+        </svg>
+        <span class="heart-badge is-hidden" id="heart-badge">0</span>
+      </button>
+    </section>
+
+    <!-- Floating hearts burst container (renders above both main gift & keepsake overlay) -->
+    <div id="hearts-burst-layer" class="hearts-burst-layer" aria-hidden="true"></div>
+
+    <!-- ============================================================
+         KEEPSAKE OVERLAY: LETTER, BOUQUET & PHOTOS (OPENED BY HEART BUTTON)
+         ============================================================ -->
+    <div id="modal-keepsake" class="keepsake-overlay" role="dialog" aria-modal="true" aria-label="Your letter, bouquet, and photos" aria-hidden="true">
+      <div class="keepsake-scroll" id="keepsake-scroll">
+        <div class="keepsake-header">
+          <span class="keepsake-eyebrow">FOR YOU</span>
+          <button type="button" id="close-keepsake-btn" class="keepsake-x-btn" aria-label="Back to songs">×</button>
+        </div>
+
+        <!-- Deep Plum Gift Stack (Letter + Bouquet + Scratch Photos) -->
+        <div class="gift-stack-frame">
+
+          <!-- 1. Letter Preview Card -->
+          <article class="stack-card letter-preview-card">
+            <span class="card-eyebrow">LETTER</span>
+            <h3 class="card-title">A letter for you</h3>
+            <div class="letter-preview-body">
+              <p id="letter-preview-text" class="letter-preview-text"></p>
+              <div class="letter-preview-fade" aria-hidden="true"></div>
+              <button type="button" id="open-letter-btn" class="open-letter-btn">
+                <svg class="btn-mail-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2.5" y="5" width="19" height="14" rx="2" fill="#fffaf5"/>
+                  <path d="M3 6.2l9 6.8 9-6.8" fill="none" stroke="#873348" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 10.6c-.9-1.1-2.5-.6-2.5.7 0 1.2 1.4 2.1 2.5 2.9 1.1-.8 2.5-1.7 2.5-2.9 0-1.3-1.6-1.8-2.5-.7z" fill="#c94b63"/>
+                </svg>
+                <span>Open my letter</span>
+              </button>
+            </div>
+            <p class="letter-preview-from" id="letter-preview-from">From Ahmed</p>
+          </article>
+
+          <!-- 2. Your Bouquet Card (Deep Plum Showcase) -->
+          <article class="stack-card bouquet-card" id="bouquet-card" role="button" tabindex="0" aria-label="View your flower bouquet up close">
+            <h3 class="bouquet-card-title">Your bouquet</h3>
+            <span class="bouquet-card-eyebrow">FROM THE SENDER</span>
+            <div class="bouquet-card-visual">
+              <img
+                src="assets/gift-bouquet.png"
+                alt="Hand-painted watercolor bouquet of pink roses, blush lilies, and pink hydrangeas tied with a sage-green ribbon"
+                class="bouquet-card-img"
+              />
+              <div class="bouquet-card-sparkles" aria-hidden="true"></div>
+            </div>
+            <span class="bouquet-tap-hint">Tap to admire</span>
+          </article>
+
+          <!-- 3. Photos Scratch-Off Card -->
+          <article class="stack-card photos-card">
+            <h3 class="card-title photos-card-title">Photos</h3>
+            <div class="photos-grid" id="photos-grid">
+              <!-- Primary interactive scratch-off card rendered by JS -->
+            </div>
+          </article>
+
+        </div>
+
+        <button type="button" id="close-keepsake-bottom-btn" class="keepsake-back-pill">Back to songs</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 1: FULL LETTER VIEW
+         ============================================================ -->
+    <div id="modal-letter" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-letter-title" aria-hidden="true">
+      <div class="modal-sheet letter-modal-card">
+        <div class="letter-modal-scroll">
+          <span class="card-eyebrow">LETTER</span>
+          <h3 id="modal-letter-title" class="card-title letter-modal-title">A letter for you</h3>
+          <div id="letter-modal-body" class="letter-modal-body"></div>
+          <p class="letter-modal-sign" id="letter-modal-sign">From Ahmed</p>
+        </div>
+        <button type="button" id="close-letter-btn" class="modal-close-pill">Close</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 2: FULL BOUQUET VIEW
+         ============================================================ -->
+    <div id="modal-bouquet" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Your flower bouquet" aria-hidden="true">
+      <div class="modal-sheet bouquet-modal-card">
+        <div class="bouquet-modal-petals" id="bouquet-modal-petals" aria-hidden="true"></div>
+        <h3 class="bouquet-card-title">Your bouquet</h3>
+        <span class="bouquet-card-eyebrow" id="bouquet-modal-from">FROM AHMED</span>
+        <img src="assets/gift-bouquet.png" alt="Full view of your watercolor flower bouquet" class="bouquet-modal-img" />
+        <p class="bouquet-modal-caption" id="bouquet-modal-caption">Forever blooming, just for you.</p>
+        <button type="button" id="close-bouquet-btn" class="modal-close-pill bouquet-close-btn">Close</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 3: CUSTOMIZE & ADD YOUTUBE SONGS DRAWER
+         ============================================================ -->
+    <div id="modal-customize" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-customize-title" aria-hidden="true">
+      <div class="modal-sheet customize-modal-card">
+        <div class="customize-header">
+          <h3 id="modal-customize-title" class="customize-title">Customize your gift</h3>
+          <button type="button" id="close-customize-x" class="customize-x-btn" aria-label="Close customization panel">×</button>
+        </div>
+
+        <div class="customize-tabs" role="tablist">
+          <button type="button" class="cust-tab is-active" data-tab="songs" role="tab" aria-selected="true">YouTube Songs</button>
+          <button type="button" class="cust-tab" data-tab="details" role="tab" aria-selected="false">Names &amp; Message</button>
+          <button type="button" class="cust-tab" data-tab="photos" role="tab" aria-selected="false">Photos</button>
+        </div>
+
+        <div class="customize-body">
+          <!-- Tab: YouTube Songs -->
+          <div class="cust-panel is-active" data-panel="songs">
+            <div class="cust-group">
+              <label class="cust-label" for="our-song-url-input">Floating “Our Song” (YouTube link)</label>
+              <input id="our-song-url-input" class="cust-input" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+              <div class="cust-row">
+                <input id="our-song-name-input" class="cust-input" type="text" placeholder="Song label (e.g. Surfaces - Come With Me)" />
+                <button type="button" id="save-our-song-btn" class="cust-btn-primary">Update</button>
+              </div>
+            </div>
+
+            <div class="cust-divider"></div>
+
+            <div class="cust-group">
+              <label class="cust-label" for="new-song-url">Add a song to the cassette playlist</label>
+              <input id="new-song-url" class="cust-input" type="url" placeholder="Paste YouTube or youtu.be link here" />
+              <div class="cust-row">
+                <input id="new-song-title" class="cust-input" type="text" placeholder="Song title" />
+                <input id="new-song-artist" class="cust-input" type="text" placeholder="Artist" />
+              </div>
+              <button type="button" id="add-song-btn" class="cust-btn-primary cust-btn-full">Add song to mixtape</button>
+              <p id="song-form-feedback" class="cust-feedback" aria-live="polite"></p>
+            </div>
+
+            <div class="cust-group">
+              <span class="cust-label">Current playlist</span>
+              <ul id="cust-tracklist" class="cust-tracklist"></ul>
+            </div>
+          </div>
+
+          <!-- Tab: Names & Message -->
+          <div class="cust-panel" data-panel="details">
+            <div class="cust-row">
+              <div class="cust-group flex-1">
+                <label class="cust-label" for="edit-to">To (Recipient)</label>
+                <input id="edit-to" class="cust-input" type="text" placeholder="Mazonty" />
+              </div>
+              <div class="cust-group flex-1">
+                <label class="cust-label" for="edit-from">From (Sender)</label>
+                <input id="edit-from" class="cust-input" type="text" placeholder="Ahmed" />
+              </div>
+            </div>
+
+            <div class="cust-group">
+              <label class="cust-label" for="edit-intro-title">Intro Screen Headline</label>
+              <input id="edit-intro-title" class="cust-input" type="text" placeholder="my beloved" />
+            </div>
+
+            <div class="cust-group">
+              <label class="cust-label" for="edit-message">Your Love Letter &amp; Liner Note</label>
+              <textarea id="edit-message" class="cust-textarea" rows="8" placeholder="Write your message here..."></textarea>
+            </div>
+
+            <div class="cust-row">
+              <button type="button" id="save-details-btn" class="cust-btn-primary flex-1">Save changes</button>
+              <button type="button" id="reset-defaults-btn" class="cust-btn-ghost">Reset defaults</button>
+            </div>
+          </div>
+
+          <!-- Tab: Photos -->
+          <div class="cust-panel" data-panel="photos">
+            <div class="cust-group">
+              <label class="cust-label" for="photo-file-input">Add another scratch-off photo</label>
+              <input id="photo-file-input" class="cust-file-input" type="file" accept="image/*" />
+              <p class="cust-hint">Added photos appear right beside your couple illustration inside the Photos card with their own “Scratch me” foil layer.</p>
+            </div>
+            <div id="cust-photos-list" class="cust-photos-list"></div>
+          </div>
+        </div>
+
+        <div class="customize-footer">
+          <button type="button" id="cust-copy-link-btn" class="modal-close-pill">Copy shareable gift link</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Photo Lightbox Modal (for admiring revealed photo) -->
+    <div id="modal-photo" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Full photo view" aria-hidden="true">
+      <div class="modal-sheet photo-modal-card">
+        <img id="photo-modal-img" src="assets/couple-photo.png" alt="Our special photo" class="photo-modal-img" />
+        <button type="button" id="close-photo-btn" class="modal-close-pill">Close</button>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api" async></script>
+  <script src="app.js"></script>
+</body>
+</html>
